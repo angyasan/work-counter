@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja">
+<!-- ホーム画面用の入口。アイコンと、自分用アプリへのリンクだけ。出勤カウンター本体とは関係ない -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rota</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rota">
+<meta name="theme-color" content="#0a0d10">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:20px;background:#0a0d10;color:#e9edf1;font:17px/1.7 system-ui,sans-serif;padding:24px;box-sizing:border-box;text-align:center}
+img{width:112px;height:112px;border-radius:26px}
+p{margin:0;max-width:20em}
+button{font:700 17px system-ui,sans-serif;border:0;border-radius:14px;padding:14px 28px;background:#5aa9ff;color:#101418}
+</style>
+</head>
+<body>
+<img src="icon.png" alt="">
+<p id="t"></p>
+<button id="b" type="button">Rotaを開く</button>
+<script>
+{
+  const to = 'https://claude.ai/artifact/1ux4nSkFaFPHCeRkAGR75C', app = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+  const open = () => location.assign(to);
+  document.getElementById('b').addEventListener('click', open);
+  document.getElementById('t').textContent = app ? '' : '共有ボタンから「ホーム画面に追加」を選んで、「Webアプリとして開く」をオンにして追加する。';
+  /* ホーム画面から開いたときだけ、そのまま中身へ飛ぶ */
+  if (app) open();
+}
+</script>
+</body>
+</html>
