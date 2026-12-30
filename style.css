@@ -1,53 +1,188 @@
+html {
+  background: #f4f9fd;
+}
+
 body {
   margin: 0;
   padding: 0;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  background: #f5f5f5;
+  background: linear-gradient(#cfeafc, #f4f9fd 460px) no-repeat;
   color: #222;
 }
 
 .container {
   max-width: 420px;
   margin: 0 auto;
-  padding: 30px 20px;
+  padding: 26px 20px 30px;
   text-align: center;
 }
 
 h1 {
-  font-size: 28px;
-  margin-bottom: 30px;
+  font-size: 26px;
+  margin: 0 0 14px;
 }
 
+h2 {
+  margin: 25px 0 12px;
+  font-size: 20px;
+}
+
+/* 今の日数（カレンダーの上に鳥がとまっている） */
 #countArea {
-  font-size: 22px;
-  margin-bottom: 30px;
+  margin-bottom: 26px;
+}
+
+.bird {
+  display: block;
+  width: 104px;
+  height: 85px;
+  margin: 0 auto -5px;
+  position: relative;
+  animation: birdLand 0.7s ease-out;
+}
+
+.birdEye {
+  transform-origin: 150px 68px;
+  animation: birdBlink 5s infinite;
+}
+
+.calendar {
+  width: 236px;
+  margin: 0 auto;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 8px 22px rgba(30, 80, 120, 0.16);
+}
+
+.calendarTop {
+  padding: 8px;
+  background: #d9342a;
+  color: #fff;
+  font-size: 17px;
   font-weight: bold;
 }
 
+.calendarBody {
+  padding: 10px 10px 14px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+#count {
+  margin-right: 4px;
+  font-size: 54px;
+  line-height: 1.1;
+}
+
+/* 勤務の入力中は、入力欄が下がりすぎないように小さくする */
+.container:has(#startBtn.hidden) .bird {
+  width: 64px;
+  height: 52px;
+  margin-bottom: -3px;
+}
+
+.container:has(#startBtn.hidden) .calendarTop {
+  padding: 3px;
+  font-size: 14px;
+}
+
+.container:has(#startBtn.hidden) .calendarBody {
+  padding: 4px 10px 6px;
+  font-size: 16px;
+}
+
+.container:has(#startBtn.hidden) #count {
+  font-size: 32px;
+}
+
+.container:has(#startBtn.hidden) #countArea {
+  margin-bottom: 14px;
+}
+
+@keyframes birdLand {
+  0% { transform: translate(-46px, -60px) rotate(-14deg); opacity: 0; }
+  60% { transform: translate(0, 3px); opacity: 1; }
+  80% { transform: translate(0, -5px); }
+  100% { transform: none; }
+}
+
+@keyframes birdBlink {
+  0%, 94%, 100% { transform: none; }
+  97% { transform: scaleY(0.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bird, .birdEye {
+    animation: none;
+  }
+}
+
 button {
+  box-sizing: border-box;
   width: 90%;
   padding: 15px;
   margin: 8px;
   font-size: 18px;
-  border: none;
-  border-radius: 12px;
+  font-weight: bold;
+  border: 2px solid transparent;
+  border-radius: 16px;
   background: #222;
   color: white;
+  box-shadow: 0 3px 8px rgba(30, 80, 120, 0.16);
 }
 
 button:active {
   opacity: 0.7;
 }
 
-textarea {
+button.sub {
+  background: #fff;
+  border-color: #c3d5e2;
+  color: #222;
+  box-shadow: none;
+}
+
+button.yes {
+  background: #16803f;
+}
+
+button.day {
+  background: #bd5400;
+}
+
+button.night {
+  background: #2c3a86;
+}
+
+button.nightType {
+  background: #4656a8;
+}
+
+textarea,
+#countInput {
+  box-sizing: border-box;
   width: 90%;
-  height: 80px;
   margin: 8px;
-  padding: 10px;
+  padding: 10px 12px;
+  font-family: inherit;
   font-size: 16px;
-  border-radius: 10px;
-  border: 1px solid #ccc;
+  color: #222;
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #b9ccd9;
+}
+
+textarea {
+  height: 80px;
   resize: vertical;
+}
+
+/* 16px以上にして、iPhoneでタップしたときに画面が拡大しないようにする */
+#countInput {
+  font-size: 24px;
+  font-weight: bold;
+  text-align: center;
 }
 
 label {
@@ -62,13 +197,8 @@ label {
   display: none;
 }
 
-h2 {
-  margin-top: 25px;
-  font-size: 20px;
-}
-
 #version {
   margin-top: 40px;
   font-size: 13px;
-  color: #666;
+  color: #5b6770;
 }

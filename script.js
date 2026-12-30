@@ -1,4 +1,4 @@
-const VERSION = "1.4"; // 公開するたびに上げる（index.html の ?v= も同じ番号にする）
+const VERSION = "1.5"; // 公開するたびに上げる（index.html の ?v= も同じ番号にする）
 
 let count = localStorage.getItem("workCount") || 1066;
 document.getElementById("count").textContent = count;

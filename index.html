@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>出勤カウンター</title>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=1.4">
+<link rel="stylesheet" href="style.css?v=1.5">
 </head>
 
 <body>
@@ -15,11 +15,24 @@
 <h1>出勤カウンター</h1>
 
 <div id="countArea">
-現在：<span id="count">1066</span>日目
+<!-- アイコン（icon.svg）と同じ鳥 -->
+<svg class="bird" viewBox="4 26 210 172" aria-hidden="true">
+<path d="M90 168V196M118 168V196" stroke="#ffb020" stroke-width="10" stroke-linecap="round"/>
+<path d="M172 58L208 76L172 92Z" fill="#ffb020" stroke="#ffb020" stroke-width="6" stroke-linejoin="round"/>
+<path d="M12 84L74 96L66 150Z" fill="#2ea8f2" stroke="#2ea8f2" stroke-width="8" stroke-linejoin="round"/>
+<ellipse cx="102" cy="120" rx="66" ry="54" fill="#2ea8f2"/>
+<circle cx="138" cy="74" r="44" fill="#2ea8f2"/>
+<path d="M46 104Q96 88 124 116Q108 158 70 150Q48 136 46 104Z" fill="#1580c9"/>
+<g class="birdEye"><circle cx="150" cy="68" r="8.5" fill="#17212b"/><circle cx="153" cy="65" r="3" fill="#fff"/></g>
+</svg>
+<div class="calendar">
+<div class="calendarTop">現在</div>
+<div class="calendarBody"><span id="count">1066</span>日目</div>
+</div>
 </div>
 
 <button id="startBtn">出勤カウンター</button>
-<button onclick="adjustCount()">出勤日数調整</button>
+<button class="sub" onclick="adjustCount()">出勤日数調整</button>
 
 <div id="adjustArea" class="hidden">
 
@@ -28,28 +41,28 @@
 <input id="countInput" type="number">
 
 <button onclick="saveCount()">保存</button>
-<button onclick="cancelAdjust()">キャンセル</button>
+<button class="sub" onclick="cancelAdjust()">キャンセル</button>
 
 </div>
 <div id="checkArea" class="hidden">
 <h2>前回の出勤ツイートは投稿しましたか？</h2>
 
-<button onclick="postedYes()">はい</button>
-<button onclick="postedNo()">いいえ</button>
+<button class="yes" onclick="postedYes()">はい</button>
+<button class="sub" onclick="postedNo()">いいえ</button>
 </div>
 <div id="appArea" class="hidden">
 
 <h2 id="workSelectTitle">勤務を選択</h2>
 
-<button onclick="selectDay()">☀️ 昼勤</button>
-<button onclick="selectNight()">🌙 夜勤</button>
+<button class="day" onclick="selectDay()">☀️ 昼勤</button>
+<button class="night" onclick="selectNight()">🌙 夜勤</button>
 
 <div id="nightArea" class="hidden">
 <h2>夜勤を選択</h2>
-<button onclick="selectNightType('C')">C</button>
-<button onclick="selectNightType('D')">D</button>
-<button onclick="selectNightType('E')">E</button>
-<button onclick="selectNightType('F')">F</button>
+<button class="nightType" onclick="selectNightType('C')">C</button>
+<button class="nightType" onclick="selectNightType('D')">D</button>
+<button class="nightType" onclick="selectNightType('E')">E</button>
+<button class="nightType" onclick="selectNightType('F')">F</button>
 </div>
 
 <div id="inputArea" class="hidden">
@@ -75,7 +88,7 @@
 
 </div>
 
-<script src="script.js?v=1.4"></script>
+<script src="script.js?v=1.5"></script>
 
 </body>
 </html>
