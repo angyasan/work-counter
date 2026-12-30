@@ -1,21 +1,31 @@
 let count = localStorage.getItem("workCount") || 1066;
-let posted = localStorage.getItem("posted");
 document.getElementById("count").textContent = count;
 
 let currentType = "";
 let nightType = "";
+let titleDay = ""; // 見出しの曜日部分（例：月曜日、月曜日夜勤C）
 
 document.getElementById("startBtn").onclick = function() {
 
   document.getElementById("startBtn").classList.add("hidden");
 
-  if (posted === "true") {
+  // 画面を開いたままでも正しく判定できるよう、押した時点の値を見る
+  if (localStorage.getItem("posted") === "true") {
     document.getElementById("checkArea").classList.remove("hidden");
   } else {
     document.getElementById("appArea").classList.remove("hidden");
   }
 
     };
+
+
+// 見出しを今の日数で表示
+function updateTitle() {
+
+  document.getElementById("title").textContent =
+    "出勤" + count + "日目 " + titleDay;
+
+}
 
 
 // 昼勤
@@ -32,8 +42,8 @@ document.getElementById("nightArea").classList.add("hidden");
 
   let week = ["日","月","火","水","木","金","土"];
 
-  document.getElementById("title").textContent =
-    "出勤" + count + "日目 " + week[date.getDay()] + "曜日";
+  titleDay = week[date.getDay()] + "曜日";
+  updateTitle();
 
 }
 
@@ -45,6 +55,9 @@ function selectNight() {
   document.getElementById("secondLabel").textContent = "後";
 
   document.getElementById("nightArea").classList.remove("hidden");
+
+  // C〜Fを選ぶまで入力欄を隠す（書いた文章は残る）
+  document.getElementById("inputArea").classList.add("hidden");
 
 }
 
@@ -71,9 +84,8 @@ function selectNightType(type) {
 
   let week = ["日","月","火","水","木","金","土"];
 
-  document.getElementById("title").textContent =
-    "出勤" + count + "日目 " +
-    week[date.getDay()] + "曜日夜勤" + nightType;
+  titleDay = week[date.getDay()] + "曜日夜勤" + nightType;
+  updateTitle();
 
 }
 
@@ -112,6 +124,12 @@ ${secondLabel} ${second}
   window.open(url, "_blank");
   localStorage.setItem("posted", "true");
 
+  // 最初の画面に戻す（書いた文章は残る）
+  document.getElementById("appArea").classList.add("hidden");
+  document.getElementById("nightArea").classList.add("hidden");
+  document.getElementById("inputArea").classList.add("hidden");
+  document.getElementById("startBtn").classList.remove("hidden");
+
 }
 
 function postedYes(){
@@ -149,11 +167,20 @@ function adjustCount(){
 
 function saveCount(){
 
-  count = Number(document.getElementById("countInput").value);
+  let newCount = Number(document.getElementById("countInput").value);
+
+  // 空欄は0になるので、ここで一緒にはじかれる
+  if (!Number.isSafeInteger(newCount) || newCount < 1) {
+    alert("出勤日数は1以上の整数で入力してください");
+    return;
+  }
+
+  count = newCount;
 
   localStorage.setItem("workCount", count);
 
   document.getElementById("count").textContent = count;
+  updateTitle();
 
   document.getElementById("adjustArea").classList.add("hidden");
 
