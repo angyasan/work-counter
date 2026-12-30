@@ -1,9 +1,17 @@
+const VERSION = "1.1"; // 公開するたびに上げる
+
 let count = localStorage.getItem("workCount") || 1066;
 document.getElementById("count").textContent = count;
 
 let currentType = "";
 let nightType = "";
 let titleDay = ""; // 見出しの曜日部分（例：月曜日、月曜日夜勤C）
+
+// バージョン表示（古い index.html が残っていて表示場所がなくても止まらないようにする）
+let versionArea = document.getElementById("version");
+if (versionArea) {
+  versionArea.textContent = "バージョン " + VERSION;
+}
 
 document.getElementById("startBtn").onclick = function() {
 
