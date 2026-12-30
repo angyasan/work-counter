@@ -155,8 +155,22 @@ button.night {
   background: #2c3a86;
 }
 
-button.nightType {
-  background: #4656a8;
+button.nightC {
+  background: #e8dd81;
+  color: #2b2500;
+}
+
+button.nightD {
+  background: #74b4e0;
+  color: #0b2233;
+}
+
+button.nightE {
+  background: #5275c6;
+}
+
+button.nightF {
+  background: #bf467b;
 }
 
 textarea,
