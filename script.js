@@ -1,4 +1,4 @@
-const VERSION = "1.1"; // 公開するたびに上げる
+const VERSION = "1.2"; // 公開するたびに上げる
 
 let count = localStorage.getItem("workCount") || 1066;
 document.getElementById("count").textContent = count;
@@ -169,6 +169,14 @@ function adjustCount(){
   document.getElementById("adjustArea").classList.remove("hidden");
 
   document.getElementById("countInput").value = count;
+
+}
+
+
+// 日数を変えずに閉じる
+function cancelAdjust(){
+
+  document.getElementById("adjustArea").classList.add("hidden");
 
 }
 
